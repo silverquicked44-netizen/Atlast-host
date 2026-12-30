@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlast host</title>
+<meta name="claude:search" content="A concept website for a Minecraft server hosting service. Visitors can choose the free plan, look over the features and read common questions. Purple and black styling.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2ea;--ink:#17261d;--card:#fff;--grass:#2f7d3b;--on:#fff;--dirt:#8a5a36;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141c17;--ink:#e6efe6;--card:#1f2a23;--grass:#7fd47a;--on:#10200f;--dirt:#b98256}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141c17;--ink:#e6efe6;--card:#1f2a23;--grass:#7fd47a;--on:#10200f;--dirt:#b98256}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px}
+h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1.05;margin:32px 0 12px}
+h2{margin:48px 0 12px}
+.box{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--dirt);padding:20px}
+input[type=range]{width:100%;accent-color:var(--grass)}
+.price{font-size:2.4rem;font-weight:700}
+button{font:inherit;font-weight:700;background:var(--grass);color:var(--on);border:3px solid var(--ink);padding:12px 20px;cursor:pointer}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid h3{margin:0;border-top:10px solid var(--grass);padding-top:8px}
+.grid p{margin:4px 0}
+details{border-bottom:2px solid var(--dirt);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+pre{height:160px;overflow:auto;background:#10180f;color:#cfe8cc;padding:10px;white-space:pre-wrap}
+label{display:block;margin:10px 0}
+input:not([type=checkbox]),select,textarea{font:inherit;max-width:100%}
+#cmd,#text{width:100%}
+#tabs button{padding:6px 10px;margin-bottom:6px}
+#tabs button[aria-pressed=false]{background:var(--card);color:var(--ink)}
+#panel{background:#0b0c10;color:#eee;padding:14px;border-radius:16px;color-scheme:dark}
+#panel button,#panel input,#panel select,#panel textarea{font:inherit;background:#1b1d25;color:#eee;border:1px solid #333;border-radius:12px;padding:10px;margin:3px}
+#panel #tabs{display:flex;overflow-x:auto}#tabs button{white-space:nowrap}
+#panel button[aria-pressed=true],#panel button.main{background:#b99aff;color:#161020}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:#14161c;border:1px solid #262933;border-radius:14px;padding:12px;margin:10px 0}
+.warn{background:#241d0d}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#dot{color:#f4546a}#dot.on{color:#4ade80}
+:root,:root:not([data-theme="light"]),:root[data-theme]{color-scheme:dark;--bg:#000;--ink:#f1ebff;--card:#120c1f;--grass:#b99aff;--on:#160a2e;--dirt:#6d35d9}
+input,select,textarea{background:#1b1230;color:#f1ebff;border:1px solid #6d35d9;accent-color:#b99aff}
+#panel{border:1px solid #6d35d9}
+#panel .card{background:#120c1f;border-color:#35215f}
+#panel .warn{background:#1e1236}
+#panel pre{background:#07040d;color:#dccbff}
+footer{margin:48px 0 12px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="home" style="max-width:760px;margin:auto;padding:20px">
+<nav class="row"><strong>Atlast host</strong><span><a href="#feat">Features</a> <a href="#price">Plan</a> <a href="#faq">FAQ</a> <button id="tologin">Log in</button></span></nav>
+<h1>Your Minecraft server, ready in minutes.</h1>
+<p>Pick a name, choose a location and manage everything from your phone.</p>
+<button class="start">Get started</button>
+<h2 id="feat">Features</h2>
+<div class="grid"><div><h3>Full control panel</h3><p>Console, files, properties and power buttons.</p></div><div><h3>Java and Bedrock</h3><p>Play together using Geyser and Floodgate.</p></div><div><h3>Plugins and backups</h3><p>Add plugins and save copies of your world.</p></div><div><h3>Four locations</h3><p>Singapore, NA, Asia and EU.</p></div></div>
+<h2 id="price">One free plan</h2>
+<div class="box"><div class="price">$0/month</div><p>20 GB of RAM and 40 GB of storage</p><button class="start">Create my server</button></div>
+<h2 id="faq">Questions</h2>
+<details><summary>Is it really free?</summary><p>The plan shown here costs $0.</p></details>
+<details><summary>Can Bedrock players join?</summary><p>Yes, through Geyser and Floodgate.</p></details>
+<footer>Preview site: hosting isn’t live yet. Not affiliated with Mojang or Microsoft.</footer>
+</div>
+<div id="login" hidden style="max-width:420px;margin:auto;padding:20px">
+<h1>Log in</h1>
+<div class="box">
+<label>Email <input id="le" type="email" autocomplete="off"></label>
+<label>Password <input id="lp" type="password" autocomplete="off"></label>
+<button id="enter">Log in</button>
+<p id="lerr" role="status"></p>
+<p>Demo only: no account is checked, so don’t use a real password.</p>
+</div>
+</div>
+<div id="signup" hidden style="max-width:420px;margin:auto;padding:20px">
+<h1>Sign up</h1>
+<div class="box">
+<label>Username <input id="u" autocomplete="off"></label>
+<label>Email <input id="em" type="email" autocomplete="off"></label>
+<label>Password <input id="pw" type="password" autocomplete="new-password"></label>
+<button id="join">Sign up</button>
+<p id="err" role="status"></p>
+<p>Demo only: nothing is saved or sent, so don’t use a real password.</p>
+</div>
+</div>
+<div id="create" hidden style="max-width:420px;margin:auto;padding:20px">
+<h1>Create a server</h1>
+<div class="box">
+<label>Software <select id="soft"><option>Paper</option><option>Vanilla</option><option>Fabric</option><option>Forge</option></select></label>
+<p>Free plan: 20 GB of RAM and 40 GB of storage</p>
+<button id="make">Create server</button>
+</div>
+</div>
+<div id="namestep" hidden style="max-width:420px;margin:auto;padding:20px">
+<h1>Name your server</h1>
+<div class="box">
+<label>Server name <input id="sname"></label>
+<button id="next">Next</button>
+<p id="nerr" role="status"></p>
+</div>
+</div>
+<div id="locstep" hidden style="max-width:420px;margin:auto;padding:20px">
+<h1>Pick a location</h1>
+<div class="box">
+<p><button class="loc">Singapore</button> <button class="loc">NA</button> <button class="loc">Asia</button> <button class="loc">EU</button></p>
+</div>
+</div>
+<main hidden>
+<div id="panel">
+<h2><span id="dot">●</span> <span id="sn">My server</span></h2>
+<p id="where"></p>
+<div class="stats" id="top"></div>
+<p class="power"><button>Start</button><button>Restart</button><button>Stop</button><button>Kill</button></p>
+<nav id="tabs"></nav>
+<p class="card warn">Always keep a backup of your server on your own device.</p>
+<div id="view"></div>
+<div id="con" hidden><pre id="log">Server is offline.</pre><input id="cmd" aria-label="Command" placeholder="Type a command, then press Enter"></div>
+<p><small>Demo: figures, players and files are samples, and no real server is connected.</small></p>
+</div>
+
+<strong>Atlast host</strong>
+<h1>Your world, online while you sleep.</h1>
+<p>Minecraft server hosting for friend groups and growing communities.</p>
+<h2>Free plan</h2>
+<section class="box">
+<div class="price">$0/month</div>
+<p>20 GB of RAM and 40 GB of storage</p>
+<button id="free">Choose the free plan</button>
+<p id="freemsg" role="status"></p>
+</section>
+<h2>What you get</h2>
+<div class="grid">
+<div><h3>Mods and plugins</h3><p>Run Vanilla, Paper, Fabric or Forge.</p></div>
+<div><h3>Automatic backups</h3><p>Roll your world back after a bad creeper day.</p></div>
+<div><h3>Simple control panel</h3><p>Start, stop and manage your whitelist from your phone.</p></div>
+</div>
+<h2>Questions</h2>
+<details><summary>Can I upload my existing world?</summary><p>Yes. Upload the world folder from the control panel.</p></details>
+<details><summary>Java or Bedrock?</summary><p>The server runs Java Edition. Bedrock players can join through a plugin such as Geyser.</p></details>
+<footer>Concept site. Not affiliated with Mojang or Microsoft.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q);
+let on=false,cur='Overview',node='',soft='Paper';
+const card=(t,b)=>`<div class="card"><small>${t}</small><div>${b}</div></div>`;
+const row=(a,b)=>`<div class="card row"><span>${a}</span>${b}</div>`;
+const btn=(t,c='')=>`<button class="${c}">${t}</button>`;
+const tog=(t,v)=>row(t,`<input type="checkbox" ${v?'checked':''}>`);
+const sel=(t,o)=>row(t,'<select>'+o.map(x=>`<option>${x}</option>`).join('')+'</select>');
+const num=(t,v)=>row(t,`<input type="number" value="${v}" style="width:90px">`);
+const stat=()=>[['CPU',on?'3%':'0%','6 cores'],['Memory',on?'1.5 GB':'0 GB','20 GB'],['Disk','390 MB','40 GB']];
+const views={
+Overview:()=>stat().map(x=>card(x[0],`<h3>${x[1]}</h3>of ${x[2]}`)).join('')+card('Network','In 0 B/s, out 0 B/s'),
+Console:()=>'',
+Files:()=>'<input placeholder="Search this folder" id="q">'+btn('New file','main act')+btn('New folder','act')+['config','logs','plugins','world','eula.txt','ops.json','server.jar','server.properties','whitelist.json'].map(f=>`<div class="card file">${f.includes('.')?'📄':'📁'} ${f}</div>`).join(''),
+Startup:()=>sel('Software',[soft,...['Paper','Vanilla','Fabric','Forge'].filter(x=>x!==soft)])+sel('Java version',['25','21']),
+Settings:()=>card('Server name',`<input id="rn">`+btn('Save','main save'))+card('About this server','Node: '+node)+card('Reinstall','Files may be deleted. '+btn('Reinstall','act')),
+Players:()=>['Steve_Demo','Alex_Demo'].map(n=>`<div class="card row"><span>🙂 ${n}</span>${btn('Manage','pl')}</div>`).join(''),
+Plugins:()=>['Geyser','Floodgate','ViaVersion','Simple Voice Chat','VeinMiner'].map(n=>row(n,btn('Install','inst'))).join(''),
+Properties:()=>tog('Allow cracked players (anyone can join as any name)',0)+tog('Bedrock and Java together',1)+card('Message of the day','<input value="A Minecraft Server">')+sel('Difficulty',['Hard','Normal','Easy','Peaceful'])+sel('Default game mode',['Survival','Creative','Adventure','Spectator'])+['Force game mode on join','Hardcore'].map(t=>tog(t,0)).join('')+['Player versus player','Allow flying','Allow the Nether','Spawn monsters','Spawn animals','Spawn villagers'].map(t=>tog(t,1)).join('')+num('Player slots',20)+num('View distance',10)+num('Simulation distance',10)+num('Spawn protection',16),
+Databases:()=>'<p>No databases yet.</p>'+btn('New database','act'),
+Backups:()=>btn('Create backup','main bk')+'<div id="bks"></div>',
+Network:()=>card('Server address','Assigned when real hosting is connected')+card('Ports','Java 25565, Bedrock 19132')+btn('Add port','act'),
+Schedules:()=>sel('Task',['Restart server','Create backup','Send message'])+row('Every day at','<input type="time" value="04:00">')+btn('Add schedule','main act'),
+Users:()=>card('Invite a helper','<input type="email" placeholder="Email">')+['Console','Files','Power buttons'].map(t=>tog(t,0)).join('')+btn('Send invite','main act'),
+Activity:()=>['Server created','Signed in'].map(t=>card('This session',t)).join(''),
+Support:()=>card('New ticket','<input placeholder="Subject"><textarea rows="4" placeholder="What happened?"></textarea>')+btn('Send ticket','main act'),
+Status:()=>['Singapore','NA','Asia','EU'].map(n=>row(n,'<span>Not connected</span>')).join(''),
+Rules:()=>card('Acceptable use','No crypto mining, attacks on others, illegal content or breaking the Minecraft EULA.')+card('Privacy','We collect only what is needed to run your account. You can ask us to delete it.')+card('Backups','Keep your own copy of your world.')};
+const player=n=>card(n,'Survival, Overworld')+card('Statistics','Play time 31 min, kills 8, deaths 1')+sel('Game mode',['Survival','Creative','Adventure','Spectator'])+['Heal','Feed','Kill','Starve','Teleport'].map(t=>btn(t,'act')).join('')+['Operator','Whitelisted','Banned'].map(t=>tog(t,0)).join('')+btn('All players','back');
+function top_(){$('top').innerHTML=stat().map(x=>card(x[0],`<b>${x[1]}</b><br><small>${x[2]}</small>`)).join('');$('dot').className=on?'on':''}
+const saved={};
+function show(t){cur=t;all('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));
+if(!saved[t]||t==='Overview'){saved[t]=document.createElement('div');saved[t].innerHTML=views[t]()}
+$('view').replaceChildren(saved[t]);$('con').hidden=t!=='Console'}
+$('tabs').innerHTML=Object.keys(views).map(t=>btn(t)).join('');
+all('#tabs button').forEach(b=>b.onclick=()=>show(b.textContent));
+const log=t=>{$('log').textContent+='\n'+t;$('log').scrollTop=1e9};
+all('.power button').forEach(b=>b.onclick=()=>{const t=b.textContent;on=t==='Start'||t==='Restart';log(t+' (demo)');top_();if(cur==='Overview')show(cur)});
+$('cmd').onkeydown=e=>{if(e.key!=='Enter'||!e.target.value.trim())return;log('> '+e.target.value);log(on?'Demo: command not run.':'Start the server first.');e.target.value=''};
+$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.classList;
+if(c.contains('pl')){const d=saved.Players;d.innerHTML=player(b.previousElementSibling.textContent)}
+else if(c.contains('back')){delete saved.Players;show('Players')}
+else if(c.contains('inst'))b.textContent='Installed (demo)';
+else if(c.contains('bk'))$('bks').insertAdjacentHTML('beforeend',card('Backup',new Date().toLocaleTimeString()+' (demo)'));
+else if(c.contains('save')){const v=$('rn').value.trim();if(v){$('sn').textContent=v;b.textContent='Saved'}}
+else b.textContent=b.textContent.replace(' (demo only)','')+' (demo only)'};
+$('view').oninput=e=>{if(e.target.id==='q')all('.file').forEach(f=>f.hidden=!f.textContent.toLowerCase().includes(e.target.value.toLowerCase()))};
+$('join').onclick=()=>{if(!$('u').value.trim()||!$('em').value||!$('em').checkValidity()||$('pw').value.length<8){$('err').textContent='Enter a username, a valid email and a password of 8 or more characters.';return}$('pw').value='';$('signup').hidden=true;$('create').hidden=false;scrollTo(0,0)};
+$('make').onclick=()=>{soft=$('soft').value;$('create').hidden=true;$('namestep').hidden=false};
+$('next').onclick=()=>{if(!$('sname').value.trim()){$('nerr').textContent='Enter a server name.';return}$('namestep').hidden=true;$('locstep').hidden=false};
+all('.loc').forEach(b=>b.onclick=()=>{node=b.textContent;$('sn').textContent=$('sname').value.trim();$('where').textContent='Location: '+node;$('locstep').hidden=true;document.querySelector('main').hidden=false;top_();show('Overview');scrollTo(0,0)});
+$('free').onclick=()=>$('freemsg').textContent='You are on the free plan.';
+all('.start').forEach(b=>b.onclick=()=>{$('home').hidden=true;$('signup').hidden=false;scrollTo(0,0)});
+$('tologin').onclick=()=>{$('home').hidden=true;$('login').hidden=false;scrollTo(0,0)};
+$('enter').onclick=()=>{if(!$('le').value||!$('le').checkValidity()||!$('lp').value){$('lerr').textContent='Enter your email and password.';return}$('lp').value='';$('login').hidden=true;if(node)document.querySelector('main').hidden=false;else $('create').hidden=false;scrollTo(0,0)};
+</script>
+</body>
+</html>
